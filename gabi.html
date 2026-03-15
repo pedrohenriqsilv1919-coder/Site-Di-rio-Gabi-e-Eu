@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>meu amor</title>
+</head>
+<body>
+
+        
+</body>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Eu te amo ❤️
+</title>
+<style>
+    body {
+        background: #fdfdfd;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 75vh;
+        overflow: hidden;
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    .word {
+        position: absolute;
+        color: red;
+        font-size: 18px;
+        font-weight: bold;
+        white-space: nowrap;
+        transform: translate(-50%, -50%);
+    }
+</style>
+</head>
+<body>
+
+<script>
+    const words = [];
+    const totalWords = 40; // quantidade de "carros"
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+    const scale = 12; // tamanho do coração
+    let t = 0;
+
+    // cria várias palavras
+    for (let i = 0; i < totalWords; i++) {
+        const span = document.createElement("span");
+        span.className = "word";
+        span.innerText = "eu te amo";
+        document.body.appendChild(span);
+        words.push({
+            el: span,
+            offset: (Math.PI * 2 / totalWords) * i
+        });
+    }
+
+    function heartPath(angle) {
+        // equação clássica do coração
+        const x = 16 * Math.pow(Math.sin(angle), 3);
+        const y =
+            13 * Math.cos(angle) -
+            5 * Math.cos(2 * angle) -
+            2 * Math.cos(3 * angle) -
+            Math.cos(4 * angle);
+
+        return {
+            x: centerX + x * scale,
+            y: centerY - y * scale
+        };
+    }
+
+    function animate() {
+        t += 0.02; // velocidade (quanto maior, mais rápido)
+
+        words.forEach(word => {
+            const pos = heartPath(t + word.offset);
+            word.el.style.left = pos.x + "px";
+            word.el.style.top = pos.y + "px";
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
